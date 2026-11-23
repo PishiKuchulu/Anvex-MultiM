@@ -2,6 +2,7 @@ package com.anvex.agents.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -109,7 +110,7 @@ fun AgentTeamsRoute(graph: AgentsGraph, projectId: String, onClose: () -> Unit) 
     }
 }
 
-@Composable private fun TeamsScreen(vm: AgentTeamsViewModel) {
+@Composable private fun ColumnScope.TeamsScreen(vm: AgentTeamsViewModel) {
     val teams by vm.teams.collectAsState(); var creating by rememberSaveable { mutableStateOf(false) }; var name by rememberSaveable { mutableStateOf("") }
     if (teams.isEmpty()) Text(stringResource(R.string.agents_no_teams), style = MaterialTheme.typography.bodyMedium)
     LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.weight(1f)) {
@@ -124,7 +125,7 @@ fun AgentTeamsRoute(graph: AgentsGraph, projectId: String, onClose: () -> Unit) 
     )
 }
 
-@Composable private fun TeamScreen(vm: AgentTeamsViewModel) {
+@Composable private fun ColumnScope.TeamScreen(vm: AgentTeamsViewModel) {
     val d by vm.detail.collectAsState(); val detail = d ?: return
     var editing by remember { mutableStateOf<AgentProfile?>(null) }; var newAgent by rememberSaveable { mutableStateOf(false) }; var newTask by rememberSaveable { mutableStateOf(false) }
     LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.weight(1f)) {
@@ -225,7 +226,7 @@ fun AgentTeamsRoute(graph: AgentsGraph, projectId: String, onClose: () -> Unit) 
     TaskState.Completed -> R.string.agents_state_completed; TaskState.Failed -> R.string.agents_state_failed; TaskState.Cancelled -> R.string.agents_state_cancelled
 })
 
-@Composable private fun RunScreen(vm: AgentTeamsViewModel) {
+@Composable private fun ColumnScope.RunScreen(vm: AgentTeamsViewModel) {
     val h: RunHandle = vm.run.collectAsState().value ?: return
     val st: SchedulerState = h.state.collectAsState().value ?: return
     val totals = st.budget.ledger.total; val cap = st.budget.limits.maxTokens
